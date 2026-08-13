@@ -7,13 +7,14 @@
   جميع الحقوق محفوظة © 2026
   =======================================================
 -->
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" id="htmlRoot">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="author" content="Salah Ad-Din">
-    <meta name="description" content="منصة متكاملة لفحوصات البصر وجلسات الاستشفاء البصري">
-    <title>منصة الفحوصات البصرية وجلسة الاستشفاء</title>
+    <meta name="description" content="منصة متكاملة لفحوصات البصر وجلسات الاستشفاء البصري - Vision Testing & Recovery Platform">
+    <title id="pageTitle">منصة الفحوصات البصرية وجلسة الاستشفاء</title>
+    
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
 
@@ -58,7 +59,7 @@
         }
 
         h2 {
-            font-size: 26px;
+            font-size: 24px;
             font-weight: 900;
             margin-bottom: 10px;
             background: linear-gradient(135deg, #38bdf8, #a5b4fc);
@@ -68,11 +69,41 @@
         }
 
         .subtitle {
-            font-size: 14px;
+            font-size: 13px;
             color: var(--text-muted);
-            margin-bottom: 24px;
+            margin-bottom: 20px;
             line-height: 1.6;
             font-weight: 600;
+        }
+
+        .lang-selector {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+            background: var(--bg-deep);
+            padding: 4px;
+            border-radius: 14px;
+            border: 1px solid var(--border-color);
+        }
+
+        .btn-lang {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: var(--text-muted);
+            padding: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .btn-lang.active {
+            background: var(--accent-blue);
+            color: #07090e;
+            box-shadow: 0 4px 12px rgba(56, 189, 248, 0.3);
         }
 
         .progress {
@@ -124,10 +155,11 @@
         }
 
         .instruction {
-            font-size: 15px;
+            font-size: 14px;
             color: var(--text-main);
             margin-bottom: 18px;
             font-weight: 700;
+            line-height: 1.5;
         }
 
         .input-group {
@@ -158,19 +190,20 @@
             background: linear-gradient(135deg, #38bdf8, #0284c7);
             color: #07090e;
             border: none;
-            padding: 14px 20px;
-            font-size: 16px;
+            padding: 13px 20px;
+            font-size: 15px;
             font-weight: 700;
             border-radius: 16px;
             cursor: pointer;
             box-shadow: 0 8px 20px rgba(56, 189, 248, 0.25);
             transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
             width: 100%;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 10px;
+            font-family: 'Cairo', sans-serif;
         }
 
         .btn-main:hover {
@@ -185,7 +218,7 @@
         .menu-options {
             display: flex;
             flex-direction: column;
-            gap: 10px;
+            gap: 9px;
         }
 
         .arrows-grid {
@@ -199,12 +232,13 @@
             background: #162035;
             color: var(--text-main);
             border: 1px solid var(--border-color);
-            padding: 16px;
-            font-size: 15px;
+            padding: 15px;
+            font-size: 14px;
             font-weight: 700;
             border-radius: 14px;
             cursor: pointer;
             transition: all 0.2s ease;
+            font-family: 'Cairo', sans-serif;
         }
 
         .btn-arrow:hover {
@@ -230,7 +264,7 @@
             width: 100%;
         }
         .result-title {
-            font-size: 22px;
+            font-size: 20px;
             font-weight: 900;
             margin-bottom: 15px;
             color: var(--text-main);
@@ -240,13 +274,13 @@
             background: var(--bg-deep);
             border: 1px solid var(--border-color);
             border-radius: 20px;
-            padding: 22px;
+            padding: 20px;
             width: 100%;
             box-sizing: border-box;
             margin-bottom: 20px;
         }
         .result-desc {
-            font-size: 16px;
+            font-size: 15px;
             color: var(--text-main);
             line-height: 1.7;
             font-weight: 600;
@@ -341,19 +375,26 @@
     <div class="card" id="mainCardContainer">
         <!-- القائمة الرئيسية -->
         <div id="menu-screen">
-            <h2>منصة الفحوصات البصرية</h2>
-            <p class="subtitle">اختر فحصاً منفرداً لتقييم نظرك أو جرب جلسة الاستشفاء الختامية</p>
+            <!-- شريط اختيار اللغة -->
+            <div class="lang-selector" style="width: 100%;">
+                <button class="btn-lang active" id="langArBtn" onclick="setLanguage('ar')">العربية</button>
+                <button class="btn-lang" id="langEnBtn" onclick="setLanguage('en')">English</button>
+            </div>
+
+            <h2 id="menuTitle">منصة الفحوصات البصرية</h2>
+            <p class="subtitle" id="menuSubtitle">اختر فحصاً منفرداً لتقييم نظرك أو جرب جلسة الاستشفاء الختامية</p>
+            
             <div class="menu-options" style="width: 100%;">
-                <button class="btn-main" onclick="startColorTest()">🎨 فحص عمى الألوان</button>
-                <button class="btn-main" style="background: linear-gradient(135deg, #10b981, #059669); box-shadow: 0 8px 20px rgba(16, 185, 129, 0.25);" onclick="startVisionTest()">👁️ فحص حدة الإبصار</button>
-                <button class="btn-main" style="background: linear-gradient(135deg, #8b5cf6, #6d28d9); box-shadow: 0 8px 20px rgba(139, 92, 246, 0.25);" onclick="startAstigmatismTest()">🌀 فحص انحراف النظر</button>
-                <button class="btn-main" style="background: linear-gradient(135deg, #f59e0b, #d97706); box-shadow: 0 8px 20px rgba(245, 158, 11, 0.25);" onclick="startContrastTest()">🌓 فحص حساسية التباين</button>
-                <button class="btn-main" style="background: linear-gradient(135deg, #06b6d4, #3b82f6); box-shadow: 0 8px 20px rgba(6, 182, 212, 0.25);" onclick="startRecoverySession()">🌿 جلسة الاستشفاء البصري</button>
+                <button class="btn-main" onclick="startColorTest()">🎨 <span id="menuColorBtn">فحص عمى الألوان</span></button>
+                <button class="btn-main" style="background: linear-gradient(135deg, #10b981, #059669); box-shadow: 0 8px 20px rgba(16, 185, 129, 0.25);" onclick="startVisionTest()">👁️ <span id="menuVisionBtn">فحص حدة الإبصار</span></button>
+                <button class="btn-main" style="background: linear-gradient(135deg, #8b5cf6, #6d28d9); box-shadow: 0 8px 20px rgba(139, 92, 246, 0.25);" onclick="startAstigmatismTest()">🌀 <span id="menuAstigBtn">فحص انحراف النظر</span></button>
+                <button class="btn-main" style="background: linear-gradient(135deg, #f59e0b, #d97706); box-shadow: 0 8px 20px rgba(245, 158, 11, 0.25);" onclick="startContrastTest()">🌓 <span id="menuContrastBtn">فحص حساسية التباين</span></button>
+                <button class="btn-main" style="background: linear-gradient(135deg, #06b6d4, #3b82f6); box-shadow: 0 8px 20px rgba(6, 182, 212, 0.25);" onclick="startRecoverySession()">🌿 <span id="menuRecoveryBtn">جلسة الاستشفاء البصري</span></button>
             </div>
             
             <!-- حقوق الملكية الفكرية -->
-            <div style="margin-top: 25px; padding-top: 15px; border-top: 1px solid var(--border-color); font-size: 12px; color: var(--text-muted); font-weight: 700; text-align: center; line-height: 1.6;">
-                تصميم وتطوير: <span style="color: var(--accent-blue); letter-spacing: 0.5px;">Salah Ad-Din</span><br>
+            <div style="margin-top: 20px; padding-top: 12px; border-top: 1px solid var(--border-color); font-size: 11px; color: var(--text-muted); font-weight: 700; text-align: center; line-height: 1.6;">
+                <span id="authorText">تصميم وتطوير:</span> <span style="color: var(--accent-blue); letter-spacing: 0.5px;">Salah Ad-Din</span><br>
                 <a href="mailto:b.salah.mix@gmail.com" style="color: var(--text-main); text-decoration: none; transition: color 0.2s;" onmouseover="this.style.color='var(--accent-blue)'" onmouseout="this.style.color='var(--text-main)'">✉️ b.salah.mix@gmail.com</a>
             </div>
         </div>
@@ -371,13 +412,13 @@
 
             <div class="plate" id="plateBox"></div>
 
-            <div class="instruction">اكتب الرقم الظاهر أمامك بالكيبورد:</div>
+            <div class="instruction" id="colorInstructionText">اكتب الرقم الظاهر أمامك بالكيبورد:</div>
 
             <div class="input-group">
-                <input type="number" id="answerInput" class="answer-input" placeholder="اكتب الرقم" autocomplete="off">
-                <button class="btn-main" style="width: auto; margin:0; padding: 0 20px;" onclick="submitColorAnswer()">تأكيد</button>
+                <input type="number" id="answerInput" class="answer-input" placeholder="" autocomplete="off">
+                <button class="btn-main" id="colorSubmitBtn" style="width: auto; margin:0; padding: 0 18px;" onclick="submitColorAnswer()">تأكيد</button>
             </div>
-            <button class="btn-arrow" style="width: 100%; margin-top: 12px; font-size: 14px; padding: 10px;" onclick="returnToMenu()">إلغاء والعودة</button>
+            <button class="btn-arrow" id="colorCancelBtn" style="width: 100%; margin-top: 12px; font-size: 13px; padding: 10px;" onclick="returnToMenu()">إلغاء والعودة</button>
         </div>
 
         <!-- 2. شاشة اختبار حدة الإبصار -->
@@ -394,19 +435,19 @@
 
             <div class="arrows-grid">
                 <div></div>
-                <button class="btn-arrow" style="grid-column: 2; grid-row: 1;" onclick="submitVisionAnswer('up')">⬆️ الأعلى</button>
+                <button class="btn-arrow" style="grid-column: 2; grid-row: 1;" onclick="submitVisionAnswer('up')"><span id="lblUp">⬆️ الأعلى</span></button>
                 <div></div>
-                <button class="btn-arrow" style="grid-column: 1; grid-row: 2;" onclick="submitVisionAnswer('right')">➡️ اليمين</button>
-                <button class="btn-arrow" style="grid-column: 2; grid-row: 2;" onclick="submitVisionAnswer('down')">⬇️ الأسفل</button>
-                <button class="btn-arrow" style="grid-column: 3; grid-row: 2;" onclick="submitVisionAnswer('left')">⬅️ اليسار</button>
+                <button class="btn-arrow" style="grid-column: 1; grid-row: 2;" onclick="submitVisionAnswer('right')"><span id="lblRight">➡️ اليمين</span></button>
+                <button class="btn-arrow" style="grid-column: 2; grid-row: 2;" onclick="submitVisionAnswer('down')"><span id="lblDown">⬇️ الأسفل</span></button>
+                <button class="btn-arrow" style="grid-column: 3; grid-row: 2;" onclick="submitVisionAnswer('left')"><span id="lblLeft">⬅️ اليسار</span></button>
             </div>
-            <button class="btn-arrow" style="width: 100%; margin-top: 12px; font-size: 14px; padding: 10px;" onclick="returnToMenu()">إلغاء والعودة</button>
+            <button class="btn-arrow" id="visionCancelBtn" style="width: 100%; margin-top: 12px; font-size: 13px; padding: 10px;" onclick="returnToMenu()">إلغاء والعودة</button>
         </div>
 
         <!-- 3. شاشة اختبار انحراف النظر -->
         <div id="astigmatism-test-screen">
             <div class="progress">
-                <span>فحص استجماتيزم العين</span>
+                <span id="astigProgressTitle">فحص استجماتيزم العين</span>
             </div>
 
             <div class="plate" id="astigmatismPlateBox" style="background: #ffffff; display: flex; align-items: center; justify-content: center;">
@@ -425,13 +466,13 @@
                 </svg>
             </div>
 
-            <div class="instruction" style="font-size: 14px;">هل تبدو جميع الخطوط بنفس السواد والحدة أم أن بعضها باهت؟</div>
+            <div class="instruction" id="astigInstructionText" style="font-size: 13px;">هل تبدو جميع الخطوط بنفس السواد والحدة أم أن بعضها باهت؟</div>
 
             <div style="display: flex; gap: 10px; flex-direction: column;">
-                <button class="btn-main" style="background: #10b981; box-shadow: 0 4px 12px rgba(16,185,129,0.2); margin:0; padding: 12px;" onclick="submitAstigmatism(false)">نعم، كلها بنفس السواد والوضوح</button>
-                <button class="btn-main" style="background: #f43f5e; box-shadow: 0 4px 12px rgba(244,63,94,0.2); margin:0; padding: 12px;" onclick="submitAstigmatism(true)">لا، بعض الخطوط أوضح من غيرها</button>
+                <button class="btn-main" id="astigYesBtn" style="background: #10b981; box-shadow: 0 4px 12px rgba(16,185,129,0.2); margin:0; padding: 11px; font-size: 13px;" onclick="submitAstigmatism(false)">نعم، كلها بنفس السواد والوضوح</button>
+                <button class="btn-main" id="astigNoBtn" style="background: #f43f5e; box-shadow: 0 4px 12px rgba(244,63,94,0.2); margin:0; padding: 11px; font-size: 13px;" onclick="submitAstigmatism(true)">لا، بعض الخطوط أوضح من غيرها</button>
             </div>
-            <button class="btn-arrow" style="width: 100%; margin-top: 12px; font-size: 14px; padding: 10px;" onclick="returnToMenu()">إلغاء والعودة</button>
+            <button class="btn-arrow" id="astigCancelBtn" style="width: 100%; margin-top: 12px; font-size: 13px; padding: 10px;" onclick="returnToMenu()">إلغاء والعودة</button>
         </div>
 
         <!-- 4. شاشة اختبار حساسية التباين -->
@@ -444,17 +485,17 @@
                 C
             </div>
 
-            <div class="instruction">إلى أية جهة تشير فتحة حرف (C) الباهت؟</div>
+            <div class="instruction" id="contrastInstructionText">إلى أية جهة تشير فتحة حرف (C) الباهت؟</div>
 
             <div class="arrows-grid">
                 <div></div>
-                <button class="btn-arrow" style="grid-column: 2; grid-row: 1;" onclick="submitContrastAnswer('up')">⬆️ الأعلى</button>
+                <button class="btn-arrow" style="grid-column: 2; grid-row: 1;" onclick="submitContrastAnswer('up')"><span id="lblUp2">⬆️ الأعلى</span></button>
                 <div></div>
-                <button class="btn-arrow" style="grid-column: 1; grid-row: 2;" onclick="submitContrastAnswer('right')">➡️ اليمين</button>
-                <button class="btn-arrow" style="grid-column: 2; grid-row: 2;" onclick="submitContrastAnswer('down')">⬇️ الأسفل</button>
-                <button class="btn-arrow" style="grid-column: 3; grid-row: 2;" onclick="submitContrastAnswer('left')">⬅️ اليسار</button>
+                <button class="btn-arrow" style="grid-column: 1; grid-row: 2;" onclick="submitContrastAnswer('right')"><span id="lblRight2">➡️ اليمين</span></button>
+                <button class="btn-arrow" style="grid-column: 2; grid-row: 2;" onclick="submitContrastAnswer('down')"><span id="lblDown2">⬇️ الأسفل</span></button>
+                <button class="btn-arrow" style="grid-column: 3; grid-row: 2;" onclick="submitContrastAnswer('left')"><span id="lblLeft2">⬅️ اليسار</span></button>
             </div>
-            <button class="btn-arrow" style="width: 100%; margin-top: 12px; font-size: 14px; padding: 10px;" onclick="returnToMenu()">إلغاء والعودة</button>
+            <button class="btn-arrow" id="contrastCancelBtn" style="width: 100%; margin-top: 12px; font-size: 13px; padding: 10px;" onclick="returnToMenu()">إلغاء والعودة</button>
         </div>
 
         <!-- شاشة النتيجة العامة -->
@@ -464,7 +505,7 @@
                 <div class="result-card-box">
                     <div class="result-desc" id="resultDesc">جاري حساب النتيجة...</div>
                 </div>
-                <button class="btn-main" onclick="returnToMenu()">العودة للقائمة الرئيسية</button>
+                <button class="btn-main" id="resultBackBtn" onclick="returnToMenu()">العودة للقائمة الرئيسية</button>
             </div>
         </div>
     </div>
@@ -474,16 +515,132 @@
         <div class="recovery-top-layer">
             <div class="recovery-ui-container">
                 <div class="recovery-timer-box" id="recoveryTimerDisplay">الوقت المتبقي: 60 ثانية</div>
-                <button class="recovery-exit-btn" id="exitRecoveryBtn">إنهاء الجلسة</button>
+                <button class="recovery-exit-btn" id="recoveryExitBtn">إنهاء الجلسة</button>
             </div>
         </div>
-        <div class="recovery-guidance">حرك إصبعك بنعومة على الشاشة لزراعة وتفتح واحة الضوء الهادئة</div>
+        <div class="recovery-guidance" id="recoveryGuidanceText">حرك إصبعك بنعومة على الشاشة لزراعة وتفتح واحة الضوء الهادئة</div>
         <canvas id="zenCanvas"></canvas>
     </div>
 
 <canvas id="hiddenCanvas" width="200" height="200" style="display:none;"></canvas>
 
 <script>
+    // النصوص والترجمات للغتين العربية والإنجليزية
+    const translations = {
+        ar: {
+            pageTitle: "منصة الفحوصات البصرية وجلسة الاستشفاء",
+            menuTitle: "منصة الفحوصات البصرية",
+            menuSubtitle: "اختر فحصاً منفرداً لتقييم نظرك أو جرب جلسة الاستشفاء الختامية",
+            menuColorBtn: "فحص عمى الألوان",
+            menuVisionBtn: "فحص حدة الإبصار",
+            menuAstigBtn: "فحص انحراف النظر",
+            menuContrastBtn: "فحص حساسية التباين",
+            menuRecoveryBtn: "جلسة الاستشفاء البصري",
+            authorText: "تصميم وتطوير:",
+            colorInstruction: "اكتب الرقم الظاهر أمامك بالكيبورد:",
+            colorSubmit: "تأكيد",
+            colorCancel: "إلغاء والعودة",
+            visionInstruction: "إلى أية جهة يشير فتح حرف (E)؟",
+            visionCancel: "إلغاء والعودة",
+            astigTitle: "فحص استجماتيزم العين",
+            astigInstruction: "هل تبدو جميع الخطوط بنفس السواد والحدة أم أن بعضها باهت؟",
+            astigYes: "نعم، كلها بنفس السواد والوضوح",
+            astigNo: "لا، بعض الخطوط أوضح من غيرها",
+            astigCancel: "إلغاء والعودة",
+            contrastInstruction: "إلى أية جهة تشير فتحة حرف (C) الباهت؟",
+            contrastCancel: "إلغاء والعودة",
+            resultBack: "العودة للقائمة الرئيسية",
+            recoveryTimePrefix: "الوقت المتبقي:",
+            recoveryTimeSuffix: "ثانية",
+            recoveryExit: "إنهاء الجلسة",
+            recoveryGuidance: "حرك إصبعك بنعومة على الشاشة لزراعة وتفتح واحة الضوء الهادئة",
+            up: "⬆️ الأعلى", right: "➡️ اليمين", down: "⬇️ الأسفل", left: "⬅️ اليسار",
+            colorInputPlaceholder: "اكتب الرقم"
+        },
+        en: {
+            pageTitle: "Vision Testing & Recovery Platform",
+            menuTitle: "Vision Testing Platform",
+            menuSubtitle: "Choose an individual test to evaluate your vision or try the recovery session",
+            menuColorBtn: "Color Blindness Test",
+            menuVisionBtn: "Visual Acuity Test",
+            menuAstigBtn: "Astigmatism Test",
+            menuContrastBtn: "Contrast Sensitivity",
+            menuRecoveryBtn: "Visual Recovery Session",
+            authorText: "Design & Development:",
+            colorInstruction: "Type the number shown on the plate:",
+            colorSubmit: "Confirm",
+            colorCancel: "Cancel & Return",
+            visionInstruction: "Which direction is the opening of letter (E) pointing?",
+            visionCancel: "Cancel & Return",
+            astigTitle: "Eye Astigmatism Test",
+            astigInstruction: "Do all lines appear equally dark and sharp, or are some blurred?",
+            astigYes: "Yes, all are equally clear",
+            astigNo: "No, some lines are sharper",
+            astigCancel: "Cancel & Return",
+            contrastInstruction: "Which direction is the opening of the faded letter (C)?",
+            contrastCancel: "Cancel & Return",
+            resultBack: "Return to Main Menu",
+            recoveryTimePrefix: "Time remaining:",
+            recoveryTimeSuffix: "seconds",
+            recoveryExit: "End Session",
+            recoveryGuidance: "Move your finger smoothly on the screen to bloom the calm light oasis",
+            up: "⬆️ Up", right: "➡️ Right", down: "⬇️ Down", left: "⬅️ Left",
+            colorInputPlaceholder: "Type number"
+        }
+    };
+
+    let currentLang = 'ar';
+
+    function setLanguage(lang) {
+        currentLang = lang;
+        const t = translations[lang];
+        
+        document.getElementById("htmlRoot").setAttribute("lang", lang);
+        document.getElementById("htmlRoot").setAttribute("dir", lang === 'ar' ? 'rtl' : 'ltr');
+
+        document.getElementById("langArBtn").classList.toggle("active", lang === 'ar');
+        document.getElementById("langEnBtn").classList.toggle("active", lang === 'en');
+
+        document.getElementById("pageTitle").innerText = t.pageTitle;
+        document.getElementById("menuTitle").innerText = t.menuTitle;
+        document.getElementById("menuSubtitle").innerText = t.menuSubtitle;
+        document.getElementById("menuColorBtn").innerText = t.menuColorBtn;
+        document.getElementById("menuVisionBtn").innerText = t.menuVisionBtn;
+        document.getElementById("menuAstigBtn").innerText = t.menuAstigBtn;
+        document.getElementById("menuContrastBtn").innerText = t.menuContrastBtn;
+        document.getElementById("menuRecoveryBtn").innerText = t.menuRecoveryBtn;
+        document.getElementById("authorText").innerText = t.authorText;
+
+        document.getElementById("colorInstructionText").innerText = t.colorInstruction;
+        document.getElementById("colorSubmitBtn").innerText = t.colorSubmit;
+        document.getElementById("colorCancelBtn").innerText = t.colorCancel;
+        document.getElementById("answerInput").placeholder = t.colorInputPlaceholder;
+
+        document.getElementById("visionInstruction").innerText = t.visionInstruction;
+        document.getElementById("visionCancelBtn").innerText = t.visionCancel;
+        document.getElementById("lblUp").innerText = t.up;
+        document.getElementById("lblRight").innerText = t.right;
+        document.getElementById("lblDown").innerText = t.down;
+        document.getElementById("lblLeft").innerText = t.left;
+
+        document.getElementById("astigProgressTitle").innerText = t.astigTitle;
+        document.getElementById("astigInstructionText").innerText = t.astigInstruction;
+        document.getElementById("astigYesBtn").innerText = t.astigYes;
+        document.getElementById("astigNoBtn").innerText = t.astigNo;
+        document.getElementById("astigCancelBtn").innerText = t.astigCancel;
+
+        document.getElementById("contrastInstructionText").innerText = t.contrastInstruction;
+        document.getElementById("contrastCancelBtn").innerText = t.contrastCancel;
+        document.getElementById("lblUp2").innerText = t.up;
+        document.getElementById("lblRight2").innerText = t.right;
+        document.getElementById("lblDown2").innerText = t.down;
+        document.getElementById("lblLeft2").innerText = t.left;
+
+        document.getElementById("resultBackBtn").innerText = t.resultBack;
+        document.getElementById("recoveryExitBtn").innerText = t.recoveryExit;
+        document.getElementById("recoveryGuidanceText").innerText = t.recoveryGuidance;
+    }
+
     const mainCardContainer = document.getElementById("mainCardContainer");
     const menuScreen = document.getElementById("menu-screen");
     const colorTestScreen = document.getElementById("color-test-screen");
@@ -618,7 +775,7 @@
             return;
         }
         let q = colorQuestions[currentColorQ];
-        colorProgressText.innerText = `السؤال ${currentColorQ + 1} من 10`;
+        colorProgressText.innerText = currentLang === 'ar' ? `السؤال ${currentColorQ + 1} من 10` : `Question ${currentColorQ + 1} of 10`;
         answerInput.value = "";
         generatePlate(plateBox, q.num, q.bgColors, q.fgColors);
         answerInput.focus();
@@ -651,15 +808,28 @@
     function showColorResult() {
         colorTestScreen.style.display = "none";
         resultScreen.style.display = "flex";
-        if (colorScore >= 9) {
-            resultTitle.innerText = "🎨 نتيجة فحص الألوان: ممتاز!";
-            resultDesc.innerText = `أجبت على ${colorScore} من 10 بدقة متناهية. نظرك ممتاز في تمييز تدرجات الألوان.`;
-        } else if (colorScore >= 6) {
-            resultTitle.innerText = "🎨 نتيجة فحص الألوان: مقبول";
-            resultDesc.innerText = `أجبت على ${colorScore} من 10. هناك بعض التشتت في التدرجات المتقاربة.`;
+        if (currentLang === 'ar') {
+            if (colorScore >= 9) {
+                resultTitle.innerText = "🎨 نتيجة فحص الألوان: ممتاز!";
+                resultDesc.innerText = `أجبت على ${colorScore} من 10 بدقة متناهية. نظرك ممتاز في تمييز تدرجات الألوان.`;
+            } else if (colorScore >= 6) {
+                resultTitle.innerText = "🎨 نتيجة فحص الألوان: مقبول";
+                resultDesc.innerText = `أجبت على ${colorScore} من 10. هناك بعض التشتت في التدرجات المتقاربة.`;
+            } else {
+                resultTitle.innerText = "🎨 نتيجة فحص الألوان: تنبيه";
+                resultDesc.innerText = `أجبت على ${colorScore} من 10 فقط. قد تواجه صعوبة في تمييز بعض الألوان.`;
+            }
         } else {
-            resultTitle.innerText = "🎨 نتيجة فحص الألوان: تنبيه";
-            resultDesc.innerText = `أجبت على ${colorScore} من 10 فقط. قد تواجه صعوبة في تمييز بعض الألوان.`;
+            if (colorScore >= 9) {
+                resultTitle.innerText = "🎨 Color Test Result: Excellent!";
+                resultDesc.innerText = `You answered ${colorScore} of 10 correctly with supreme accuracy. Your color differentiation is top-tier.`;
+            } else if (colorScore >= 6) {
+                resultTitle.innerText = "🎨 Color Test Result: Good";
+                resultDesc.innerText = `You answered ${colorScore} of 10 correctly. Minor scattering with close color gradients.`;
+            } else {
+                resultTitle.innerText = "🎨 Color Test Result: Notice";
+                resultDesc.innerText = `You answered ${colorScore} of 10 correctly. You might have some color perception variance.`;
+            }
         }
     }
 
@@ -697,7 +867,7 @@
             return;
         }
         let current = visionLevels[visionStep];
-        visionProgressText.innerText = `المستوى ${visionStep + 1} من ${totalVisionSteps}`;
+        visionProgressText.innerText = currentLang === 'ar' ? `المستوى ${visionStep + 1} من ${totalVisionSteps}` : `Level ${visionStep + 1} of ${totalVisionSteps}`;
         visionSymbolBox.style.fontSize = current.size;
         visionSymbolBox.innerText = "E";
 
@@ -722,18 +892,34 @@
     function showVisionResult() {
         visionTestScreen.style.display = "none";
         resultScreen.style.display = "flex";
-        if (visionScore >= 9) {
-            resultTitle.innerText = "👁️ حدة الإبصار: رؤية خارقة (صقر 🦅)";
-            resultDesc.innerText = `أصبت في ${visionScore} من ${totalVisionSteps} مستويات، هذا مستوى مذهل ويدل على قدرة بصرية فائقة على تمييز الأصغر حجماً بدقة.`;
-        } else if (visionScore >= 6) {
-            resultTitle.innerText = "👁️ حدة الإبصار: قوية جداً وطبيعية";
-            resultDesc.innerText = `أصبت في ${visionScore} من ${totalVisionSteps} مستويات. أداؤك ممتاز في الأحجام المتنوعة.`;
-        } else if (visionScore >= 4) {
-            resultTitle.innerText = "👁️ حدة الإبصار: متوسطة";
-            resultDesc.innerText = `أصبت في ${visionScore} من ${totalVisionSteps} مستويات. تبدأ الرؤية في التراجع بوضوح عند المستويات المتقدمة دقيقة الحجم.`;
+        if (currentLang === 'ar') {
+            if (visionScore >= 9) {
+                resultTitle.innerText = "👁️ حدة الإبصار: رؤية خارقة (صقر 🦅)";
+                resultDesc.innerText = `أصبت في ${visionScore} من ${totalVisionSteps} مستويات، هذا مستوى مذهل ويدل على قدرة بصرية فائقة.`;
+            } else if (visionScore >= 6) {
+                resultTitle.innerText = "👁️ حدة الإبصار: قوية جداً وطبيعية";
+                resultDesc.innerText = `أصبت في ${visionScore} من ${totalVisionSteps} مستويات. أداؤك ممتاز في الأحجام المتنوعة.`;
+            } else if (visionScore >= 4) {
+                resultTitle.innerText = "👁️ حدة الإبصار: متوسطة";
+                resultDesc.innerText = `أصبت في ${visionScore} من ${totalVisionSteps} مستويات. تبدأ الرؤية في التراجع عند الأحجام الدقيقة.`;
+            } else {
+                resultTitle.innerText = "⚠️ نتيجة فحص الإبصار: ملاحظة هامة";
+                resultDesc.innerText = `أصبت في ${visionScore} من ${totalVisionSteps} مستويات. ننصحك باستشارة طبيب عيون مختص للفحص.`;
+            }
         } else {
-            resultTitle.innerText = "⚠️ نتيجة فحص الإبصار: ملاحظة هامة";
-            resultDesc.innerText = `لقد أصبت في ${visionScore} من ${totalVisionSteps} مستويات فقط. نظراً لأن هذا اختبار رؤية وقد تعاني من صعوبة في قراءة النصوص الصغيرة، فإننا ننصحك بشدة وبدون توتر بمراجعة طبيب مختص لفحص نظرك بدقة والاطمئنان على سلامة عينيك.`;
+            if (visionScore >= 9) {
+                resultTitle.innerText = "👁️ Visual Acuity: Exceptional (Hawk Eye 🦅)";
+                resultDesc.innerText = `You scored ${visionScore} out of ${totalVisionSteps}. Outstanding and pristine visual performance.`;
+            } else if (visionScore >= 6) {
+                resultTitle.innerText = "👁️ Visual Acuity: Strong & Natural";
+                resultDesc.innerText = `You scored ${visionScore} out of ${totalVisionSteps}. Great performance across variable sizes.`;
+            } else if (visionScore >= 4) {
+                resultTitle.innerText = "👁️ Visual Acuity: Moderate";
+                resultDesc.innerText = `You scored ${visionScore} out of ${totalVisionSteps}. Minor difficulty with smaller detail ranges.`;
+            } else {
+                resultTitle.innerText = "⚠️ Visual Acuity: Important Notice";
+                resultDesc.innerText = `You scored ${visionScore} out of ${totalVisionSteps}. We recommend consulting an optometrist for professional evaluation.`;
+            }
         }
     }
 
@@ -746,12 +932,22 @@
     function submitAstigmatism(hasAstigmatism) {
         astigmatismTestScreen.style.display = "none";
         resultScreen.style.display = "flex";
-        if (!hasAstigmatism) {
-            resultTitle.innerText = "🌀 نتيجة فحص الاستجماتيزم: سليمة";
-            resultDesc.innerText = "يبدو أنك ترى جميع الخطوط بوضوح ودرجة سواد متساوية، وهذا مؤشر إيجابي على خلو العين من علامات الاستجماتيزم البارزة.";
+        if (currentLang === 'ar') {
+            if (!hasAstigmatism) {
+                resultTitle.innerText = "🌀 نتيجة فحص الاستجماتيزم: سليمة";
+                resultDesc.innerText = "يبدو أنك ترى جميع الخطوط بوضوح ودرجة سواد متساوية، مؤشر إيجابي لخلو العين من الاستجماتيزم البارزة.";
+            } else {
+                resultTitle.innerText = "⚠️ نتيجة فحص الاستجماتيزم: احتمال وجود انحراف";
+                resultDesc.innerText = "لاحظت اختلافاً في حدة الخطوط الشعاعية، وهو مؤشر شائع لاحتمال وجود استجماتيزم. يُفضل استشارة طبيب العيون.";
+            }
         } else {
-            resultTitle.innerText = "⚠️ نتيجة فحص الاستجماتيزم: احتمال وجود انحراف";
-            resultDesc.innerText = "لاحظت اختلافاً في درجة سواد أو حدة الخطوط الشعاعية، وهو مؤشر شائع لاحتمال وجود استجماتيزم (انحراف نظر). يُفضل استشارة طبيب العيون للفحص السريري الدقيق.";
+            if (!hasAstigmatism) {
+                resultTitle.innerText = "🌀 Astigmatism Test: Normal";
+                resultDesc.innerText = "All lines appear equally dark and sharp, indicating no prominent astigmatism signs.";
+            } else {
+                resultTitle.innerText = "⚠️ Astigmatism Test: Variance Detected";
+                resultDesc.innerText = "You noticed a difference in line clarity, which is a common indicator of astigmatism. Consider visiting an eye care professional.";
+            }
         }
     }
 
@@ -786,7 +982,7 @@
             return;
         }
         let current = contrastLevels[contrastStep];
-        contrastProgressText.innerText = `المستوى ${contrastStep + 1} من ${totalContrastSteps}`;
+        contrastProgressText.innerText = currentLang === 'ar' ? `المستوى ${contrastStep + 1} من ${totalContrastSteps}` : `Level ${contrastStep + 1} of ${totalContrastSteps}`;
         contrastPlateBox.style.color = `rgba(255, 255, 255, ${current.opacity})`;
         contrastPlateBox.innerText = "C";
 
@@ -811,15 +1007,28 @@
     function showContrastResult() {
         contrastTestScreen.style.display = "none";
         resultScreen.style.display = "flex";
-        if (contrastScore >= 6) {
-            resultTitle.innerText = "🌓 حساسية التباين: استثنائية (متقدمة جداً)";
-            resultDesc.innerText = `أصبت في ${contrastScore} من ${totalContrastSteps} مستويات. عينك تمتلك قدرة نادرة والحادة للغاية على تمييز التدرجات شديدة الخفوت.`;
-        } else if (contrastScore >= 4) {
-            resultTitle.innerText = "🌓 حساسية التباين: جيدة ومتوازنة";
-            resultDesc.innerText = `أصبت في ${contrastScore} من ${totalContrastSteps} مستويات. أداؤك طبيعي وجيد في رصد الفوارق الدقيقة للضوء.`;
+        if (currentLang === 'ar') {
+            if (contrastScore >= 6) {
+                resultTitle.innerText = "🌓 حساسية التباين: استثنائية (متقدمة جداً)";
+                resultDesc.innerText = `أصبت في ${contrastScore} من ${totalContrastSteps} مستويات. عينك تمتلك قدرة نادرة على تمييز التدرجات الخفوت.`;
+            } else if (contrastScore >= 4) {
+                resultTitle.innerText = "🌓 حساسية التباين: جيدة ومتوازنة";
+                resultDesc.innerText = `أصبت في ${contrastScore} من ${totalContrastSteps} مستويات. أداؤك طبيعي في رصد الفوارق الضوئية.`;
+            } else {
+                resultTitle.innerText = "⚠️ حساسية التباين: تحتاج لاحتياط";
+                resultDesc.innerText = `أصبت في ${contrastScore} من ${totalContrastSteps} مستويات. قد تواجه إجهاداً في الإضاءة الخافتة أو الليل.`;
+            }
         } else {
-            resultTitle.innerText = "⚠️ حساسية التباين: تحتاج لاحتياط";
-            resultDesc.innerText = `أصبت في ${contrastScore} من ${totalContrastSteps} مستويات. المستويات المتقدمة كانت صعبة للغاية، وقد تواجه إجهاداً في الإضاءة الخافتة أو القيادة الليلية.`;
+            if (contrastScore >= 6) {
+                resultTitle.innerText = "🌓 Contrast Sensitivity: Exceptional";
+                resultDesc.innerText = `You scored ${contrastScore} of ${totalContrastSteps}. Outstanding ability to distinguish faint luminance gradients.`;
+            } else if (contrastScore >= 4) {
+                resultTitle.innerText = "🌓 Contrast Sensitivity: Good & Balanced";
+                resultDesc.innerText = `You scored ${contrastScore} of ${totalContrastSteps}. Normal and reliable contrast discrimination.`;
+            } else {
+                resultTitle.innerText = "⚠️ Contrast Sensitivity: Caution advised";
+                resultDesc.innerText = `You scored ${contrastScore} of ${totalContrastSteps}. You might experience eye strain in dim lighting or night driving.`;
+            }
         }
     }
 
@@ -827,7 +1036,7 @@
     const zenCanvas = document.getElementById("zenCanvas");
     const zCtx = zenCanvas.getContext("2d");
     const recoveryTimerDisplay = document.getElementById("recoveryTimerDisplay");
-    const exitRecoveryBtn = document.getElementById("exitRecoveryBtn");
+    const recoveryExitBtn = document.getElementById("recoveryExitBtn");
 
     let zenWidth, zenHeight;
     function resizeZenCanvas() {
@@ -968,20 +1177,26 @@
         resizeZenCanvas();
         floraElements = [];
         recoveryTimeLeft = 60;
-        recoveryTimerDisplay.innerText = `الوقت المتبقي: 60 ثانية`;
+        const t = translations[currentLang];
+        recoveryTimerDisplay.innerText = `${t.recoveryTimePrefix} 60 ${t.recoveryTimeSuffix}`;
 
         clearInterval(recoveryTimerInterval);
         recoveryTimerInterval = setInterval(() => {
             recoveryTimeLeft--;
-            recoveryTimerDisplay.innerText = `الوقت المتبقي: ${recoveryTimeLeft} ثانية`;
+            recoveryTimerDisplay.innerText = `${t.recoveryTimePrefix} ${recoveryTimeLeft} ${t.recoveryTimeSuffix}`;
             if (recoveryTimeLeft <= 0) {
                 clearInterval(recoveryTimerInterval);
                 cancelAnimationFrame(zenAnimId);
                 recoveryScreen.style.display = "none";
                 mainCardContainer.style.display = "block";
                 resultScreen.style.display = "flex";
-                resultTitle.innerText = "🌿 تمت جلسة الاستشفاء بنجاح";
-                resultDesc.innerText = "أخذت عضلات عينيك قسطاً كافياً من الراحة والاسترخاء. نتمنى أن تكون التجربة قد نالت إعجابك وأراحت بصرك.";
+                if (currentLang === 'ar') {
+                    resultTitle.innerText = "🌿 تمت جلسة الاستشفاء بنجاح";
+                    resultDesc.innerText = "أخذت عضلات عينيك قسطاً كافياً من الراحة والاسترخاء. نتمنى أن تكون التجربة قد نالت إعجابك وأراحت بصرك.";
+                } else {
+                    resultTitle.innerText = "🌿 Recovery Session Completed Successfully";
+                    resultDesc.innerText = "Your eye muscles have received adequate rest and relaxation. We hope your vision feels refreshed.";
+                }
             }
         }, 1000);
 
@@ -989,7 +1204,7 @@
         animateZen();
     }
 
-    exitRecoveryBtn.addEventListener("click", function() {
+    recoveryExitBtn.addEventListener("click", function() {
         clearInterval(recoveryTimerInterval);
         if (zenAnimId) cancelAnimationFrame(zenAnimId);
         recoveryScreen.style.display = "none";
